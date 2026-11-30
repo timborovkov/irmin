@@ -1,6 +1,8 @@
 import { clientEnv } from '@/config/env.client';
 import * as Sentry from '@sentry/nextjs';
 
+import { restrictiveDataCollection } from '@/lib/sentryDataCollection';
+
 const SENTRY_ENABLED = clientEnv.NEXT_PUBLIC_SENTRY_ENABLED;
 const SENTRY_DSN = clientEnv.NEXT_PUBLIC_SENTRY_DSN;
 
@@ -27,10 +29,12 @@ if (SENTRY_ENABLED && SENTRY_DSN) {
     // Keep PII OFF: the browser sends Clerk session cookies on every request,
     // and enabling PII would attach them to outgoing Sentry events. Session
     // replay still has its own text/input masking defaults (unrelated to this
-    // flag). Attach user context explicitly via Sentry.setUser on login.
-    sendDefaultPii: false,
+    // flag). v11 replaced sendDefaultPii with dataCollection; pin restrictive
+    // defaults. Attach user context explicitly via Sentry.setUser on login.
+    dataCollection: restrictiveDataCollection,
 
-    enableLogs: true,
+    // Structured logs are opt-in-by-usage in Sentry JS v11 (`enableLogs` was
+    // removed). They are captured when `Sentry.logger.*` is used.
 
     // Drop known-noise events before they hit the wire so they don't burn
     // project quota. These are things that are never actionable for us.

@@ -2,6 +2,7 @@
 // The config you add here will be used whenever the server handles a request.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 import { env } from '@/config/env.server';
+import { restrictiveDataCollection } from '@/lib/sentryDataCollection';
 import * as Sentry from '@sentry/nextjs';
 import { nodeProfilingIntegration } from '@sentry/profiling-node';
 
@@ -26,11 +27,13 @@ if (SENTRY_ENABLED && SENTRY_DSN) {
 
     // Keep PII OFF: API routes see Clerk JWTs in Authorization headers and
     // Clerk session cookies — enabling PII forwards those verbatim to Sentry.
-    // When user context is genuinely useful for a specific error, attach it
-    // explicitly via Sentry.setUser / setTag in the route handler.
-    sendDefaultPii: false,
+    // v11 replaced sendDefaultPii with dataCollection (more permissive
+    // defaults); pin the restrictive v10 posture explicitly.
+    dataCollection: restrictiveDataCollection,
 
-    enableLogs: true,
+    // Structured logs are opt-in-by-usage in Sentry JS v11 (`enableLogs` was
+    // removed). They are captured when `Sentry.logger.*` is used.
+
     debug: false,
   });
 }

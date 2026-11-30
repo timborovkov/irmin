@@ -25,7 +25,6 @@
     "src/types/ai/responses.ts"
   ],
   "ignoreDependencies": [
-    "@sentry/types",
     "@types/eslint",
     "sharp",
     "tw-animate-css",

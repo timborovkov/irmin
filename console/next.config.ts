@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
-import { SentryBuildOptions, withSentryConfig } from '@sentry/nextjs';
+import {
+  type SentryBuildOptions,
+  withSentryConfig,
+} from '@sentry/nextjs/config';
 
 /**
  * Next.js configuration
