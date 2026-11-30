@@ -3,8 +3,9 @@
 // Note that this config is unrelated to the Vercel Edge Runtime and is also required when running locally.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 import { env } from '@/config/env.server';
-import { restrictiveDataCollection } from '@/lib/sentryDataCollection';
 import * as Sentry from '@sentry/nextjs';
+
+import { restrictiveDataCollection } from '@/lib/sentryDataCollection';
 
 const SENTRY_ENABLED = env.NEXT_PUBLIC_SENTRY_ENABLED;
 const SENTRY_DSN = env.NEXT_PUBLIC_SENTRY_DSN;
