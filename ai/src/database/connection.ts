@@ -5,7 +5,11 @@ import { env } from '@/config/env';
 
 import * as schema from './schema';
 
-// Configure postgres client with connection pooling and safety settings
+// Configure postgres.js v4 client with connection pooling and safety settings.
+// v4 lets the server decide parameter types (see upstream "Upgrading from v3").
+// Our Drizzle schema uses timestamptz for timestamps and SQL-side date casts for
+// the daily-metrics `day` column, so the default (infer: false) is correct — no
+// `infer: true` compatibility shim required. We also do not use sql.array().
 const client = postgres(env.DATABASE_URL, {
   // Connection pool settings
   max: 10, // Maximum connections in pool
