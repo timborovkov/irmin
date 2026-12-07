@@ -7,8 +7,23 @@ overrides:
   hono: 4.13.18
   # Security: GHSA-rmxm-3fg6-px4f, GHSA-qv5m-9pm6-hqp3, GHSA-jpvv-r467-5p4w (>=2.1.6)
   '@hono/node-server': 2.1.8
-  # Security: GHSA-g3hv-75wg-m249 (DoS via globparts; patched >=11.0.1)
-  minimatch: 11.0.5
+  # Security: replace the blanket minimatch 11.0.5 pin. 11.0.5 is inside
+  # GHSA-cf2h-pxjq-68xw (<=11.0.6) and GHSA-c859-jr93-m5j4 / GHSA-hqmv-qgp3-jx75
+  # (<=11.0.7). 11.0.10 also clears GHSA-3924-r96c-gp9w (11.0.6-11.0.9) and
+  # GHSA-g3hv-75wg-m249. Scoped to 9/10/11 so a minimatch@3 consumer (eslint 9
+  # requires ^3.1.5, and 3.1.5 is outside the >=7 ranges) is not forced onto 11.
+  # 9.x and 10.x have no in-major fix for GHSA-g3hv-75wg-m249 or GHSA-c859-jr93-m5j4.
+  minimatch@9: 11.0.10
+  minimatch@10: 11.0.10
+  minimatch@11: 11.0.10
+  # Security: undici 7.x advisories through GHSA-4w7w-5xrc-9h26 (patched 7.30.1)
+  # plus later 7.30.x credential/cache fixes. 6.29.1 stays: it is the patched 6.x line.
+  undici@7: 7.30.5
+  # Security: GHSA-27r3-jxmh-p828 (>=2.0.0 <2.4.0). Does not force body-parser 1.x.
+  body-parser@2: 2.4.0
+  # Security: GHSA-rxp7-6hxx-x8q5 (<=10.7.3) and the earlier 10.x classifier bugs.
+  # 10.7.7 is the current 10.x release and includes the getType classification fix.
+  ip-address@10: 10.7.7
   proxy-addr: 2.0.8
 
 allowBuilds:

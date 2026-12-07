@@ -21,6 +21,27 @@ overrides:
   seroval: 1.5.3
   brace-expansion@1: 1.1.21
   markdown-it: 14.3.3
+  # Security: minimatch 11.0.10 clears GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4,
+  # GHSA-hqmv-qgp3-jx75, GHSA-3924-r96c-gp9w, and GHSA-g3hv-75wg-m249 on the 11 line.
+  # 3.x stays on 3.1.5 (latest 3.x; eslint 9 requires ^3.1.5; >=7 advisories do not apply).
+  minimatch@11: 11.0.10
+  # Security: the only minimatch 9 consumer is @trivago/prettier-plugin-sort-imports,
+  # which calls minimatch(). 9.x has no patch for GHSA-g3hv-75wg-m249 or
+  # GHSA-c859-jr93-m5j4 (first fixed in 11.0.1 / 11.0.8). Scoped to this parent so
+  # eslint-plugin-import-x can keep minimatch 10, which still exports makeRe.
+  # minimatch 10 is not overridden: typedoc 0.28.20 calls Minimatch.matchOne,
+  # removed in 11, and there is no 10.x backport (latest is 10.2.6).
+  '@trivago/prettier-plugin-sort-imports>minimatch': 11.0.10
+  # Security: GHSA-hrxw-jjj6-2g2j (<3.5.0) and GHSA-qm7q-q8h9-jg8q (<3.4.18).
+  dompurify@3: 3.5.1
+  # Security: GHSA-2v37-7h3g-55p8 (<3.3.18). Does not force nanoid 4/5.
+  nanoid@3: 3.3.20
+  # Security: GHSA-2883-xcg3-v3hh (<4.3.2), GHSA-5p4m-2wfm-xmqj, and the
+  # 4.3.3 array-key length limit. @mdxeditor/editor pins js-yaml 4.3.0.
+  js-yaml@4: 4.3.3
+  # Security: undici 7.x advisories. 7.30.1 is the advisory floor; 7.30.5
+  # includes later credential and cache fixes. 6.x is not in this tree.
+  undici@7: 7.30.5
 
 allowBuilds:
   '@clerk/shared': true
@@ -35,3 +56,8 @@ allowBuilds:
   protobufjs: true
   sharp: true
   unrs-resolver: true
+
+minimumReleaseAgeExclude:
+  # Published 2026-12-06; inside the default release-age window. Required for
+  # the js-yaml@4 override (GHSA-2883-xcg3-v3hh and the 4.3.3 array-key limit).
+  - js-yaml@4.3.3
