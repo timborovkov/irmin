@@ -27,7 +27,7 @@ configuration, and detailed agent instructions where applicable.
 ## Prerequisites
 
 - Go 1.27.4 or newer
-- Node.js 26.13 or newer
+- Node.js 26.14.0 or newer
 - pnpm 11.18.0 or newer
 - PostgreSQL, LakeFS, S3-compatible storage, and Qdrant as required by the
   project being run
