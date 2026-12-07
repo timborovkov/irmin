@@ -25,6 +25,32 @@ overrides:
   # 10.7.7 is the current 10.x release and includes the getType classification fix.
   ip-address@10: 10.7.7
   proxy-addr: 2.0.8
+  # Security: fast-uri 3.x patched in 3.1.9 and 4.x patched in 4.2.3
+  # (GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf,
+  # GHSA-jqff-g426-hqxp, GHSA-qw65-cvwx-89v3, GHSA-hrr3-gc8f-f4qj,
+  # GHSA-w74x-v6f9-j3xg, GHSA-xhq7-xmqj-769h, GHSA-wjr9-j795-jxcr,
+  # GHSA-333x-w4r6-6crp). 4.2.4 is the newest 4.x. ajv 8 uses ^3; fast-json-stringify uses ^4.
+  fast-uri@3: 3.1.9
+  fast-uri@4: 4.2.4
+  # Security: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh (<7.1.0),
+  # GHSA-w3gc-668g-rf8f (<7.1.1). Does not force cross-spawn 8.
+  cross-spawn@7: 7.1.2
+  # Security: GHSA-x5fp-wj9c-mxmx (>=6.15.4), GHSA-4mjr-xmp4-gh2g (>=6.16.0),
+  # GHSA-6pq8-jhm2-2vcw (>=6.16.1). express 5.2.1 accepts qs ^6.14.0.
+  # 6.17.1 is the current 6.x release (already used by body-parser 2.4.0).
+  qs@6: 6.17.1
+  # Security: GHSA-f897-62hf-6gxq (>=1.30.1), GHSA-6qxp-vccf-f47h (>=1.31.0),
+  # GHSA-22jm-h49p-29qw, GHSA-46jr-4wx8-v453, GHSA-rvq5-wwqv-78pq, and
+  # GHSA-6prh-2h8m-c8cw (>=1.32.0). @langchain/mcp-adapters 1.1.3 accepts ^1.26.0.
+  # 1.32.2 is the newest 1.x. Does not move the adapter to 2.x.
+  '@modelcontextprotocol/sdk@1': 1.32.2
+  # Security: glob 13.0.6 has no 13.x fix for GHSA-qxr8-q827-836c or
+  # GHSA-c6wh-w8c3-cv3g (patched >=14.0.6). @fastify/static 10.1.12 (same 10.x;
+  # @fastify/swagger-ui 6.1.1 accepts ^10.1.0) depends on glob ^14.
+  # rimraf 6.1.4 (direct devDependency ^6.1.3) depends on glob ^14.0.3.
+  # glob 14.0.6 is already the patched 14.x copy in this tree.
+  '@fastify/static@10': 10.1.12
+  rimraf@6: 6.1.4
 
 allowBuilds:
   '@sentry/cli': true

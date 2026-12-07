@@ -18,7 +18,13 @@ overrides:
   immutable: 5.1.8
   postcss: 8.5.25
   sharp: 0.35.5
-  seroval: 1.5.3
+  # Security: solid-js 1.9.14 depends on seroval ~1.5.4, and no 1.5.x release
+  # fixes GHSA-p6vx-979v-rg4c (<1.6.2), GHSA-jp82-f5mq-hwhp (<1.6.3), or
+  # GHSA-97r2-qh9m-474h / GHSA-wp97-x4hv-qvhp / GHSA-7rv5-mrxv-xcr9 (<=1.6.7).
+  # solid-js 1.9.20 is the same 1.9 line and depends on seroval ~1.6.11.
+  # 1.6.12 is the newest 1.6 release (>=1.6.8). Replaces the 1.5.3 pin.
+  solid-js@1: 1.9.20
+  seroval@1: 1.6.12
   brace-expansion@1: 1.1.21
   markdown-it: 14.3.3
   # Security: minimatch 11.0.10 clears GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4,
@@ -42,6 +48,25 @@ overrides:
   # Security: undici 7.x advisories. 7.30.1 is the advisory floor; 7.30.5
   # includes later credential and cache fixes. 6.x is not in this tree.
   undici@7: 7.30.5
+  # Security: fast-uri 3.x through GHSA-w74x-v6f9-j3xg, GHSA-xhq7-xmqj-769h,
+  # GHSA-wjr9-j795-jxcr, and GHSA-333x-w4r6-6crp (patched >=3.1.9). 3.1.9 is
+  # the newest 3.x. ajv 8 depends on fast-uri ^3.
+  fast-uri@3: 3.1.9
+  # Security: GHSA-238p-pmpm-9mq7 (<0.18.2). Direct katex is ^0.18.1.
+  # 0.18.10 is the newest 0.18 without the accidental breaking publish of 0.18.11
+  # (deprecated; maintainers point that release at 0.19.0).
+  # 0.16.47 stays: micromark-extension-math 3.1.0 and rehype-katex 7.0.1
+  # (both latest) depend on katex ^0.16.0, and 0.16.47 is the newest 0.16.
+  katex@0.18: 0.18.10
+  # Security: GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh (<7.1.0),
+  # GHSA-w3gc-668g-rf8f (<7.1.1). eslint 9 depends on cross-spawn ^7.
+  cross-spawn@7: 7.1.2
+  # Security: GHSA-37g9-w4hg-h9qr (<8.23.0). 8.23.1 is the newest 8.x.
+  # engine.io-client 6.6.6 declares ~8.21.0, which cannot reach 8.23.
+  ws@8: 8.23.1
+  # Security: GHSA-6jpm-p5cq-9q44 (<5.51.3). 5.51.4 is the newest 5.x.
+  # minimizer-webpack-plugin 5.6.1 depends on terser ^5.31.1.
+  terser@5: 5.51.4
 
 allowBuilds:
   '@clerk/shared': true
