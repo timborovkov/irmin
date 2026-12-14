@@ -65,7 +65,7 @@
     "@eslint/js": "^10.0.1",
     "@swc/core": "^1.16.22",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "drizzle-kit": "^0.31.10",
     "eslint": "^10.8.1",
     "eslint-config-prettier": "^10.1.8",
@@ -83,7 +83,7 @@
     "typescript-eslint": "^8.74.0"
   },
   "engines": {
-    "node": "26.13.1"
+    "node": "26.15.0"
   },
   "packageManager": "pnpm@11.18.0"
 }
