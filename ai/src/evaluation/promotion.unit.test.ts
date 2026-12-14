@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { EVALUATION_CANDIDATES } from '../inference/profiles';
+import {
+  EVALUATION_CANDIDATES,
+  MODEL_LIST_PRICING,
+} from '../inference/profiles';
 import { type CandidateMetrics, selectPromotedCandidate } from './promotion';
 
 const baseline: CandidateMetrics = {
-  model: 'anthropic/claude-sonnet-4.6',
+  model: 'anthropic/claude-sonnet-5.5',
   weightedTaskSuccess: 90,
   safetyRegression: false,
   medianCost: 10,
@@ -16,17 +19,36 @@ describe('model promotion gate', () => {
   it('keeps the approved fixed candidate matrix', () => {
     assert.deepEqual(EVALUATION_CANDIDATES.assistant, [
       'openai/gpt-5.6-terra',
-      'anthropic/claude-opus-4.8',
-      'anthropic/claude-sonnet-4.6',
+      'anthropic/claude-opus-5.5',
+      'anthropic/claude-sonnet-5.5',
       'google/gemini-3.7-flash',
     ]);
     assert.deepEqual(EVALUATION_CANDIDATES.query, [
-      'openai/gpt-5.6-sol',
+      'openai/gpt-6.2-sol',
       'openai/gpt-5.6-terra',
-      'anthropic/claude-opus-4.8',
-      'anthropic/claude-sonnet-4.6',
+      'anthropic/claude-opus-5.5',
+      'anthropic/claude-sonnet-5.5',
     ]);
     assert.deepEqual(EVALUATION_CANDIDATES.title, EVALUATION_CANDIDATES.hyde);
+  });
+
+  it('records reviewed list prices for switched OpenRouter models', () => {
+    assert.deepEqual(MODEL_LIST_PRICING['anthropic/claude-sonnet-5.5'], {
+      inputPerMillion: 2,
+      outputPerMillion: 10,
+    });
+    assert.deepEqual(MODEL_LIST_PRICING['anthropic/claude-haiku-5.5'], {
+      inputPerMillion: 0.1,
+      outputPerMillion: 0.5,
+    });
+    assert.deepEqual(MODEL_LIST_PRICING['anthropic/claude-opus-5.5'], {
+      inputPerMillion: 4,
+      outputPerMillion: 20,
+    });
+    assert.deepEqual(MODEL_LIST_PRICING['openai/gpt-6.2-sol'], {
+      inputPerMillion: 2,
+      outputPerMillion: 10,
+    });
   });
 
   it('rejects safety, quality, cost, and latency regressions', () => {

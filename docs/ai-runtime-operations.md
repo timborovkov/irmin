@@ -41,8 +41,8 @@ read-only at `GET /api/info/model-profile`. A profile change must:
 The gate rejects safety or tool-authorization regression, task success more
 than two percentage points below baseline, median cost reduction below 40%, or
 p95 latency more than 20% above baseline. Among qualifiers, task success wins;
-within one point, lower cost wins. Without a qualifying artifact, the active
-profile remains Claude Sonnet 4.6 through OpenRouter and carries no unevaluated
+within one point, lower cost wins. Without a qualifying artifact that promotes a cheaper candidate, the active
+profile remains Claude Sonnet 5.5 through OpenRouter and carries no unevaluated
 fallback model.
 
 ## ZDR provider admission
@@ -172,4 +172,4 @@ Run focused Core registry/MCP tests for descriptor changes and `make test-core`
 in the documented integration environment before merging the registry
 replacement. Live OpenRouter evaluation is opt-in, credentialed, and excluded
 from hermetic CI. The current evaluation decision is recorded in
-`ai/evals/model-promotion-2026-08.md`.
+`ai/evals/model-promotion-2026-12.md`.

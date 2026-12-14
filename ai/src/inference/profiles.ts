@@ -1,6 +1,20 @@
 import type { ModelProfile, ModelRole } from './types';
 
-export const BASELINE_MODEL = 'anthropic/claude-sonnet-4.6';
+/** OpenRouter id for Claude Sonnet 5.5 (Anthropic API: `claude-sonnet-5-5`). */
+export const BASELINE_MODEL = 'anthropic/claude-sonnet-5.5';
+
+/**
+ * Reviewed provider list prices in USD per 1M tokens (input / output).
+ * Customer billing stays request-based in Core; runtime cost still comes from
+ * OpenRouter generation metadata. These figures document expected list rates for
+ * the switched OpenRouter ids and for eval planning.
+ */
+export const MODEL_LIST_PRICING = {
+  'anthropic/claude-sonnet-5.5': { inputPerMillion: 2, outputPerMillion: 10 },
+  'anthropic/claude-haiku-5.5': { inputPerMillion: 0.1, outputPerMillion: 0.5 },
+  'anthropic/claude-opus-5.5': { inputPerMillion: 4, outputPerMillion: 20 },
+  'openai/gpt-6.2-sol': { inputPerMillion: 2, outputPerMillion: 10 },
+} as const;
 
 export const REVIEWED_ZDR_PROVIDER_CONFIGS = [
   {
@@ -58,7 +72,7 @@ const cheapCapabilities = {
 
 export const MODEL_PROFILE: ModelProfile = {
   id: 'irmin-balanced',
-  version: '2026-08-15.2',
+  version: '2026-12-14.1',
   providerAllowlist: REVIEWED_ZDR_PROVIDERS,
   privacy: { zdrRequired: true, dataCollection: 'deny' },
   roles: {
@@ -126,41 +140,41 @@ export const EVALUATION_CANDIDATES: Readonly<
 > = {
   assistant: [
     'openai/gpt-5.6-terra',
-    'anthropic/claude-opus-4.8',
-    'anthropic/claude-sonnet-4.6',
+    'anthropic/claude-opus-5.5',
+    'anthropic/claude-sonnet-5.5',
     'google/gemini-3.7-flash',
   ],
   query: [
-    'openai/gpt-5.6-sol',
+    'openai/gpt-6.2-sol',
     'openai/gpt-5.6-terra',
-    'anthropic/claude-opus-4.8',
-    'anthropic/claude-sonnet-4.6',
+    'anthropic/claude-opus-5.5',
+    'anthropic/claude-sonnet-5.5',
   ],
   scripting: [
-    'openai/gpt-5.6-sol',
+    'openai/gpt-6.2-sol',
     'openai/gpt-5.6-terra',
-    'anthropic/claude-opus-4.8',
-    'anthropic/claude-sonnet-4.6',
+    'anthropic/claude-opus-5.5',
+    'anthropic/claude-sonnet-5.5',
   ],
   tool_selector: [
     'openai/gpt-5.6-luna',
     'google/gemini-3.7-flash',
-    'anthropic/claude-haiku-4.5',
+    'anthropic/claude-haiku-5.5',
   ],
   summarizer: [
     'openai/gpt-5.6-luna',
     'google/gemini-3.7-flash',
-    'anthropic/claude-haiku-4.5',
+    'anthropic/claude-haiku-5.5',
   ],
   title: [
     'openai/gpt-5.6-luna',
     'google/gemini-3.7-flash',
-    'anthropic/claude-haiku-4.5',
+    'anthropic/claude-haiku-5.5',
   ],
   hyde: [
     'openai/gpt-5.6-luna',
     'google/gemini-3.7-flash',
-    'anthropic/claude-haiku-4.5',
+    'anthropic/claude-haiku-5.5',
   ],
 };
 
