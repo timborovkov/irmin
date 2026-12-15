@@ -7,9 +7,50 @@ overrides:
   hono: 4.13.18
   # Security: GHSA-rmxm-3fg6-px4f, GHSA-qv5m-9pm6-hqp3, GHSA-jpvv-r467-5p4w (>=2.1.6)
   '@hono/node-server': 2.1.8
-  # Security: GHSA-g3hv-75wg-m249 (DoS via globparts; patched >=11.0.1)
-  minimatch: 11.0.5
+  # Security: replace the blanket minimatch 11.0.5 pin. 11.0.5 is inside
+  # GHSA-cf2h-pxjq-68xw (<=11.0.6) and GHSA-c859-jr93-m5j4 / GHSA-hqmv-qgp3-jx75
+  # (<=11.0.7). 11.0.10 also clears GHSA-3924-r96c-gp9w (11.0.6-11.0.9) and
+  # GHSA-g3hv-75wg-m249. Scoped to 9/10/11 so a minimatch@3 consumer (eslint 9
+  # requires ^3.1.5, and 3.1.5 is outside the >=7 ranges) is not forced onto 11.
+  # 9.x and 10.x have no in-major fix for GHSA-g3hv-75wg-m249 or GHSA-c859-jr93-m5j4.
+  minimatch@9: 11.0.10
+  minimatch@10: 11.0.10
+  minimatch@11: 11.0.10
+  # Security: undici 7.x advisories through GHSA-4w7w-5xrc-9h26 (patched 7.30.1)
+  # plus later 7.30.x credential/cache fixes. 6.29.1 stays: it is the patched 6.x line.
+  undici@7: 7.30.5
+  # Security: GHSA-27r3-jxmh-p828 (>=2.0.0 <2.4.0). Does not force body-parser 1.x.
+  body-parser@2: 2.4.0
+  # Security: GHSA-rxp7-6hxx-x8q5 (<=10.7.3) and the earlier 10.x classifier bugs.
+  # 10.7.7 is the current 10.x release and includes the getType classification fix.
+  ip-address@10: 10.7.7
   proxy-addr: 2.0.8
+  # Security: fast-uri 3.x patched in 3.1.9 and 4.x patched in 4.2.3
+  # (GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf,
+  # GHSA-jqff-g426-hqxp, GHSA-qw65-cvwx-89v3, GHSA-hrr3-gc8f-f4qj,
+  # GHSA-w74x-v6f9-j3xg, GHSA-xhq7-xmqj-769h, GHSA-wjr9-j795-jxcr,
+  # GHSA-333x-w4r6-6crp). 4.2.4 is the newest 4.x. ajv 8 uses ^3; fast-json-stringify uses ^4.
+  fast-uri@3: 3.1.9
+  fast-uri@4: 4.2.4
+  # Security: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh (<7.1.0),
+  # GHSA-w3gc-668g-rf8f (<7.1.1). Does not force cross-spawn 8.
+  cross-spawn@7: 7.1.2
+  # Security: GHSA-x5fp-wj9c-mxmx (>=6.15.4), GHSA-4mjr-xmp4-gh2g (>=6.16.0),
+  # GHSA-6pq8-jhm2-2vcw (>=6.16.1). express 5.2.1 accepts qs ^6.14.0.
+  # 6.17.1 is the current 6.x release (already used by body-parser 2.4.0).
+  qs@6: 6.17.1
+  # Security: GHSA-f897-62hf-6gxq (>=1.30.1), GHSA-6qxp-vccf-f47h (>=1.31.0),
+  # GHSA-22jm-h49p-29qw, GHSA-46jr-4wx8-v453, GHSA-rvq5-wwqv-78pq, and
+  # GHSA-6prh-2h8m-c8cw (>=1.32.0). @langchain/mcp-adapters 1.1.3 accepts ^1.26.0.
+  # 1.32.2 is the newest 1.x. Does not move the adapter to 2.x.
+  '@modelcontextprotocol/sdk@1': 1.32.2
+  # Security: glob 13.0.6 has no 13.x fix for GHSA-qxr8-q827-836c or
+  # GHSA-c6wh-w8c3-cv3g (patched >=14.0.6). @fastify/static 10.1.12 (same 10.x;
+  # @fastify/swagger-ui 6.1.1 accepts ^10.1.0) depends on glob ^14.
+  # rimraf 6.1.4 (direct devDependency ^6.1.3) depends on glob ^14.0.3.
+  # glob 14.0.6 is already the patched 14.x copy in this tree.
+  '@fastify/static@10': 10.1.12
+  rimraf@6: 6.1.4
 
 allowBuilds:
   '@sentry/cli': true
