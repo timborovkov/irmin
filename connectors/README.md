@@ -44,7 +44,7 @@ Irmin Connectors are a collection of API services that allow the Irmin platform 
 
 ### Prerequisites
 
-- Go 1.27.4 or higher
+- Go 1.27.5 or higher
 - PostgreSQL database
 - Access to Irmin API instance
 
