@@ -38,7 +38,7 @@
 
 - [ ] Run the credentialed OpenRouter candidate matrix and attach the
   prompt-free result artifact before promoting any model away from Claude
-  Sonnet 4.6.
+  Sonnet 5.5.
 - [x] Complete the pre-launch OpenRouter cutover, guarded data reset, and
   removal of the direct Anthropic adapter, credential, package, and runtime
   backend switches.

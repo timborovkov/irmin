@@ -170,7 +170,7 @@ Adding a new var: update `.env.example` and the Zod schema in `src/config/env.ts
 
 Profiles are reviewed in Git in `src/inference/profiles.ts`; `/api/info/model-profile` is the read-only runtime catalog. New OpenRouter providers require a reviewed config change recording provider identity, operator, ZDR evidence, review date, supported capabilities, and rollback owner. Live evaluations are opt-in and must not run in hermetic CI.
 
-Promotion requires no safety/tool-authorization regression, task success within two points of baseline, at least 40% lower median model cost, and p95 latency no more than 20% worse. Until a result set clears every gate, every active role uses Claude Sonnet 4.6 through OpenRouter with no unevaluated fallback. Roll back by restoring the last reviewed profile or release; direct provider credentials are not supported. See [AI runtime operations](../docs/ai-runtime-operations.md).
+Promotion requires no safety/tool-authorization regression, task success within two points of baseline, at least 40% lower median model cost, and p95 latency no more than 20% worse. Until a result set clears every gate for a cheaper candidate, every active role uses Claude Sonnet 5.5 through OpenRouter with no unevaluated fallback. Roll back by restoring the last reviewed profile or release; direct provider credentials are not supported. See [AI runtime operations](../docs/ai-runtime-operations.md).
 
 ## Commands
 

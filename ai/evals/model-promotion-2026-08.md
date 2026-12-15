@@ -1,5 +1,8 @@
 # OpenRouter model promotion report — 2026-08
 
+> Superseded by [`model-promotion-2026-12.md`](./model-promotion-2026-12.md).
+> Kept for historical context of the August OpenRouter cutover.
+
 ## Decision
 
 No cost-optimized candidate is promoted by this change. The default remains
