@@ -3,7 +3,7 @@ module github.com/IrminData/irmin-platform/sdks/go
 // Consumer minimum. Platform modules and CI use Go 1.27.5.
 go 1.26.5
 
-require github.com/gabriel-vasile/mimetype v1.4.16
+require github.com/gabriel-vasile/mimetype v1.4.17
 
 require (
 	github.com/apache/arrow-go/v18 v18.7.0 // indirect
